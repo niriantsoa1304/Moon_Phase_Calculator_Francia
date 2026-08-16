@@ -1,34 +1,40 @@
-# Moon Phase Calculator 
+# Moon Phase Calculator
 
-## Overview
-A Python desktop application that calculates and displays Moon phases for any date, using astronomical computations provided by Astropy.
+A Python desktop application that calculates and displays Moon phases for any date, using astronomical computations from Astropy — with both a full GUI and a lightweight console version.
+
+![Example output](example_output.png)
+
+*This project demonstrates building a complete, usable application (not just a script): a GUI with a date picker and keyboard shortcuts, real astronomical calculations, image-based visual output, and error handling — the same skills used to build small internal tools or client-facing utilities.*
+
+---
 
 ## Features
+
 - **Calculate moon phase for any date** (past, present, or future)
-- **Display moon phase information** including:
+- **Display moon phase information**, including:
   - Phase name (New Moon, Waxing Crescent, First Quarter, etc.)
   - Illumination percentage
   - Phase angle
   - Moon age in days
-- **Visual moon representation** showing current phase
-- **User-friendly GUI** with calendar date picker
+- **Visual moon representation** showing the current phase
+- **User-friendly GUI** with a calendar date picker
 - **Keyboard shortcuts** for quick navigation
 - **Console version** for lightweight use
 
 ## Installation
 
-### Required Packages
 ```bash
 pip install astropy numpy pillow matplotlib PySide6
 ```
 
 ## File Structure
+
 ```
 moon_phase_project/
 │
 ├── moon_phase_calculator.py    # Core calculation logic
 ├── moon_phase_gui.py           # PySide6 GUI interface
-├── img_moon/                   # Moon phase images folder
+├── img_moon/                   # Moon phase images
 │   ├── new_moon.png
 │   ├── waxing_crescent.png
 │   ├── first_quarter.png
@@ -37,88 +43,46 @@ moon_phase_project/
 │   ├── waning_gibbous.png
 │   ├── third_quarter.png
 │   └── waning_crescent.png
-└── README.md                   # This file
+└── README.md
 ```
 
 ## Usage
 
-### GUI Application (Recommended)
+### GUI Application (recommended)
+
 ```bash
 python moon_phase_gui.py
 ```
 
-**GUI Features:**
-- **Date Selection:** Click the calendar icon to choose any date
-- **"Today" Button:** Quick view of current moon phase
-- **"Calculate Phase" Button:** Calculate phase for selected date
-- **Visual Display:** Moon phase image (if available) or text representation
-- **Information Panel:** Displays all moon data
+**GUI features:**
+- **Date selection:** click the calendar icon to choose any date
+- **"Today" button:** quick view of the current moon phase
+- **"Calculate Phase" button:** calculate the phase for the selected date
+- **Visual display:** moon phase image (falls back to text if unavailable)
+- **Information panel:** displays all moon data
 
-**Keyboard Shortcuts (GUI):**
-- `T` - Show today's phase
-- `Enter` - Calculate phase for selected date
-- `Escape` - Exit application
+**Keyboard shortcuts:**
+- `T` — show today's phase
+- `Enter` — calculate phase for the selected date
+- `Escape` — exit application
 
-### Console Version
+### Console version
+
 ```bash
 python moon_phase_calculator.py
 ```
 
-**Console Menu Options:**
-1. Get today's moon phase
-2. Get moon phase for specific date (YYYY-MM-DD)
-3. Exit
-
-## Moon Phase Images
-
-The application looks for moon phase images in the `img_moon/` folder. If images are not found, the GUI will display text instead.
-
-### Image Requirements:
-- Format: PNG recommended
-- Location: `img_moon/` subdirectory
-- Naming convention:
-  - `new_moon.png`
-  - `waxing_crescent.png`
-  - `first_quarter.png`
-  - `waxing_gibbous.png`
-  - `full_moon.png`
-  - `waning_gibbous.png`
-  - `third_quarter.png`
-  - `waning_crescent.png`
-
-You can download moon phase images or create your own. The application will work without images (text fallback).
+Menu options: get today's phase, get the phase for a specific date (`YYYY-MM-DD`), or exit.
 
 ## How It Works
 
-The calculator uses astronomical algorithms to determine moon phases:
-
-1. **Position Calculation:** Uses `astropy` to get Sun and Moon positions
-2. **Phase Angle:** Calculates angular separation between Sun and Moon
-3. **Illumination:** Computes visible illuminated percentage
-4. **Phase Name:** Determines phase based on moon age
-
-### Phase Mapping (based on moon age in days):
-The following phase ranges are approximate and are based on the computed lunar age.
-- New Moon: 0-1 days
-- Waxing Crescent: 1-7.4 days
-- First Quarter: 7.4-8.4 days
-- Waxing Gibbous: 8.4-14.8 days
-- Full Moon: 14.8-15.8 days
-- Waning Gibbous: 15.8-22.1 days
-- Last Quarter: 22.1-23.1 days
-- Waning Crescent: 23.1-29 days
+1. **Position calculation:** uses `astropy` to get Sun and Moon positions
+2. **Phase angle:** calculates the angular separation between Sun and Moon
+3. **Illumination:** computes the visible illuminated percentage
+4. **Phase name:** determined from the moon's age (0–29 days), e.g. New Moon (0–1 days), Full Moon (14.8–15.8 days), etc.
 
 ## Example Output
 
-### GUI Display:
-```
-Phase: Waxing Gibbous
-Illumination: 72.3%
-Phase Angle: 43.7°
-Moon Age: 10.5 days
-```
-
-### Console Output:
 ```
 ==================================================
 MOON PHASE CALCULATOR
@@ -130,29 +94,18 @@ Phase angle: 43.7°
 Moon age: 10.5 days
 ```
 
-## Troubleshooting
-
-### Common Issues:
-
-1. **"Image not found" warning**
-   - Solution: Create `img_moon/` folder and add moon phase images, or ignore (text display works)
-
-2. **Astropy data download errors**
-   - Solution: Ensure internet connection for first run (downloads ephemeris data)
-
-3. **Date format errors**
-   - Solution: Always use YYYY-MM-DD format in console version
-
-4. **PySide6 import error**
-   - Solution: Run `pip install PySide6` again
-
-## Accuracy Notes
-
 ## Validation
 
-The calculator was validated against several independent lunar phase references, including TimeandDate, MoonCalc, and StarDate.
+The calculator was validated against independent lunar phase references, including TimeAndDate, MoonCalc, and StarDate. Phase names matched consistently; illumination percentages showed only small numerical differences explained by differences in ephemerides and reference times.
 
-The calculated phase names were consistent with these references, while the illumination percentages showed only small numerical differences that can be explained by differences in ephemerides and reference times.
+## Troubleshooting
+
+| Issue | Solution |
+|---|---|
+| "Image not found" warning | Create the `img_moon/` folder and add moon phase images, or ignore — text display still works |
+| Astropy data download errors | Ensure an internet connection on first run (downloads ephemeris data) |
+| Date format errors | Always use `YYYY-MM-DD` in the console version |
+| PySide6 import error | Run `pip install PySide6` again |
 
 ---
 
